@@ -7,12 +7,18 @@ version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
+    maven { url 'https://litarvan.github.io/maven' }
+    maven { url 'https://maven.flowarg.com/releases' }
+
 }
 
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation 'fr.litarvan:openauth:1.1.6'
+    implementation 'fr.flowarg:flowupdater:1.7.2'
 }
 
 test {
