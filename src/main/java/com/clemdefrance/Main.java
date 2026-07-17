@@ -1,5 +1,6 @@
 package com.clemdefrance;
 
+import com.clemdefrance.auth.AuthManager;
 import com.clemdefrance.screen.LauncherFrame;
 
 import java.io.File;
@@ -9,9 +10,16 @@ public class Main {
 
 
     private static File file;
+    private static File launcherFolder;
+    private static AuthManager authManager;
+
+    public static boolean isconnect() {
+        return authManager.autoLogin();
+    }
 
     public static void main(String[] args) {
         initFolders();
+        authManager = new AuthManager(launcherFolder);
         LauncherFrame frame = new LauncherFrame();
     }
 
@@ -38,18 +46,26 @@ public class Main {
                 throw new FolderDoesntCreateException("Le dossier principal du launcher n'a pas pu être créé.");
             }
 
-            boolean launcherCreated = new File(file, "launcher").mkdirs();
-            boolean gameCreated = new File(file, "game").mkdirs();
-            boolean binaryCreate = new File(file, "binaries").mkdirs();
+            launcherFolder = new File(file, "launcher");
+            File gameCreated = new File(file, "game");
+            File binaryCreate = new File(file, "binaries");
 
+            launcherFolder.mkdirs();
+            gameCreated.mkdirs();
+            binaryCreate.mkdirs();
 
-            if (!launcherCreated || !gameCreated) {
-                throw new FolderDoesntCreateException("Impossible de créer les sous-dossiers 'launcher' ou 'game'.");
-            }
 
             System.out.println("Arborescence du launcher créée avec succès dans : " + file.getAbsolutePath());
         } else {
             System.out.println("Le dossier du launcher existe déjà : " + file.getAbsolutePath());
         }
+    }
+
+    public static AuthManager getAuthManager() {
+        return authManager;
+    }
+
+    public static File getLauncherFolder() {
+        return launcherFolder;
     }
 }
